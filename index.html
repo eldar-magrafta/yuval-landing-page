@@ -193,7 +193,9 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
    black while they fade in on scroll. */
 .pillars-sec .wrap{position:relative}
 .pillars-head{position:relative;margin-bottom:clamp(1.2rem,2.4vw,1.8rem)}
-.pillars-deco{position:absolute;left:-1%;bottom:calc(-1 * clamp(1.2rem,2.4vw,1.8rem) - 2px);width:clamp(150px,20vw,290px);height:auto;color:var(--ink);pointer-events:none}
+/* the drawing has a small empty margin inside its SVG (2.4% of its width on the left, 1.07% at the bottom);
+   shifting by exactly that much puts its straight edges on the left and top outline of the boxes */
+.pillars-deco{--dw:clamp(150px,20vw,290px);position:absolute;left:calc(var(--dw) * -.024);bottom:calc(-1 * clamp(1.2rem,2.4vw,1.8rem) - 1.5px - var(--dw) * .0107);width:var(--dw);height:auto;color:var(--ink);pointer-events:none}
 .pillars{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff}
 .pillar{position:relative;display:flex;flex-direction:column;padding:clamp(1.2rem,2vw,1.8rem);background:#fff;color:var(--ink);font-family:"Heebo",var(--sans)}
 .pillar + .pillar{border-inline-start:1.5px solid var(--ink)}   /* RTL: the divider sits on the right of each box after the first */
@@ -222,7 +224,7 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .svc .n{display:block;margin-top:clamp(1rem,2vw,1.6rem);padding-bottom:.35rem;border-bottom:1.5px solid var(--ink);font-family:"Heebo",var(--sans);font-weight:800;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1;font-variant-numeric:lining-nums}
 .svc .t{display:block;margin-top:.55rem;font-family:"Heebo",var(--sans);font-weight:700;font-size:clamp(1.05rem,1.7vw,1.6rem);line-height:1.2;color:var(--ink)}
 
-/* ---------- not-doing: white, each crossed-out cliche has its cliche image beside it (reference: img55.jpg) ---------- */
+/* ---------- not-doing: white, each crossed-out cliche has its cliche video beside it (reference: img55.jpg) ---------- */
 .nope .acc{color:var(--acc)}
 .nope-list{list-style:none;margin:clamp(1.2rem,2.6vw,2rem) 0;border-bottom:1px solid var(--line-2)}
 .nope-list li{
@@ -239,15 +241,9 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .nope-list li.in > span::after{transform:scaleX(1)}
 .nope-list li:nth-child(2) > span::after{transition-delay:.45s}
 .nope-list li:nth-child(3) > span::after{transition-delay:.9s}
-/* the images: white background blends into the page; each one moves in its own small loop */
-.nope-img{flex:none;width:clamp(130px,22vw,300px);margin-inline-end:clamp(0rem,6vw,8rem)}
-.nope-img img{width:100%;height:auto;mix-blend-mode:multiply}
-.nope-img.glasses img{animation:hover-float 4.5s ease-in-out infinite}
-.nope-img.perfume img{animation:bob-tilt 3.6s ease-in-out infinite;transform-origin:50% 70%}
-.nope-img.jar img{animation:wobble-spin 5s ease-in-out infinite}
-@keyframes hover-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-1.5deg)}}
-@keyframes bob-tilt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
-@keyframes wobble-spin{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.03)}}
+/* a small looping video beside each cliche */
+.nope-vid{flex:none;width:clamp(130px,22vw,300px);margin-inline-end:clamp(0rem,6vw,8rem)}
+.nope-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
 .nope .because{font-size:clamp(1.3rem,2.5vw,2.05rem);line-height:1.3;font-weight:500;letter-spacing:-.01em;max-width:30ch;color:var(--ink)}
 .nope .because .acc{font-weight:700}
 
@@ -275,14 +271,16 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .contact{overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cx{
-  display:grid;grid-template-columns:1fr minmax(300px,.85fr);
-  grid-template-areas:"tag tag" "big form" "low low";column-gap:clamp(1.5rem,3vw,3rem);align-items:start;
+  --fs:clamp(3rem,7.6vw,7rem);--gap:clamp(1.5rem,3vw,3rem);   /* headline size / space between headline and box */
+  /* the text column is sized from the headline, so the box always starts just before the final "לם" */
+  display:grid;grid-template-columns:calc(var(--fs)*5.45 - var(--gap)) minmax(0,1fr);
+  grid-template-areas:"big form" "low low";column-gap:var(--gap);align-items:start;
 }
-.cx-tag{grid-area:tag;font-weight:500;font-size:clamp(1.1rem,1.6vw,1.5rem);color:var(--acc-ink);margin-bottom:.4rem}
-.cx-big,.cx-line{font-weight:900;font-size:clamp(3rem,7.6vw,7rem);line-height:.9;letter-spacing:-.035em;color:var(--ink)}
+.cx-big,.cx-line{font-weight:900;font-size:var(--fs);line-height:.9;letter-spacing:-.035em;color:var(--ink)}
 .cx-big{grid-area:big;padding-top:.12em}
-.cx-low{grid-area:low;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-top:clamp(.4rem,1vw,.8rem)}
-.cx-line{white-space:nowrap}
+.cx-low{grid-area:low;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem 2rem;margin-top:clamp(.4rem,1vw,.8rem)}
+/* pulled up so its ending "לם" sits on the orange box; clicks pass through to the form */
+.cx-line{white-space:nowrap;position:relative;z-index:1;pointer-events:none;margin-top:-1.12em}
 .cx-box{grid-area:form;background:var(--acc);color:var(--ink);padding:clamp(1.6rem,3vw,2.6rem)}
 .cx-box :focus-visible{outline-color:var(--ink)}   /* the orange focus ring would vanish on the orange box */
 .shoot{max-width:19rem;font-size:.95rem;line-height:1.5;color:var(--ink);padding-bottom:.35em}
@@ -373,6 +371,11 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .reel-card .play{width:36px;height:36px;bottom:.7rem;right:.7rem}
   .reel-card .play svg{width:15px;height:15px}
 }
+/* contact, two-column layout: keep the form clear of the headline ending that overlaps the box */
+@media (min-width:901px){
+  .cx-box{min-height:calc(var(--fs)*3.7)}                              /* box stays tall enough after the form is sent */
+  .form-status{padding-inline-start:calc(var(--fs)*1.75 - 1.4rem)}     /* messages sit to the left of "לם." */
+}
 @media (max-width:1024px){
   .pillars{grid-template-columns:repeat(2,1fr)}
   .pillar:nth-child(3){border-inline-start:0}
@@ -380,12 +383,12 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
 }
 @media (max-width:900px){
   .about .wrap,.proof-grid{grid-template-columns:1fr}
-  /* contact: one column - tag, headline, form, photo-shoot note */
-  .cx{grid-template-columns:1fr;grid-template-areas:"tag" "big" "low" "form"}
+  /* contact: one column - headline, form, photo-shoot note */
+  .cx{grid-template-columns:1fr;grid-template-areas:"big" "low" "form"}
   .cx-low{display:contents}
   .cx-line{grid-area:low;margin:.1em 0 1.4rem;white-space:normal}
   .cx-box{margin-bottom:1.6rem}
-  .shoot{grid-row:5;max-width:none}
+  .shoot{grid-row:4;max-width:none}
   .svc{grid-template-columns:repeat(2,1fr);row-gap:2rem}
   .svc li{--ry:0deg!important;--sc:1!important}
   .portrait{max-width:380px;margin:1rem auto 0;width:84%}
@@ -401,10 +404,10 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .pillars{grid-template-columns:1fr;border-radius:18px}
   .pillar{padding:1.3rem 1.3rem}
   .pillar + .pillar{border-inline-start:0;border-top:1.5px solid var(--ink)}
-  .pillars-deco{width:120px;opacity:.85}
+  .pillars-deco{--dw:120px;opacity:.85}
   form{grid-template-columns:1fr}
-  .cx-big,.cx-line{font-size:clamp(2.6rem,13vw,4.2rem)}
-  .nope-img{width:30vw;margin-inline-end:0}
+  .cx{--fs:clamp(2.6rem,13vw,4.2rem)}
+  .nope-vid{width:36vw;margin-inline-end:0}
   .reel-track{--w:46vw}
   .reel-card[data-p="0"]{border-width:6px;border-radius:30px}
   .reel-card[data-p="-1"]{--x:-.86;--s:.66}
@@ -466,7 +469,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
 <!-- ================= WHY ================= -->
 <section class="why">
   <div class="wrap">
-    <p class="big rv d1">אם אין לכם תקציב ענק, זה לא אומר שאתם צריכים <em class="hl">לחשוב בקטן.</em></p>
+    <p class="big rv d1">אם אין לכם תקציב ענק, זה לא אומר שאתם צריכים <em>לחשוב בקטן.</em></p>
   </div>
 </section>
 
@@ -474,7 +477,6 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
 <section class="about">
   <div class="wrap">
     <div class="about-text">
-      <div class="eyebrow rv">נעים מאוד</div>
       <h2 class="rv d1">אני <span class="hl">יובל</span>,</h2>
       <p class="lead rv d1">אשת קריאייטיב, קופירייטרית ובמאית.</p>
       <p class="rv d2">אני אוהבת תובנות אנושיות, רעיונות מופרעים ופרסומות שלא מרגישות כמו עונש.</p>
@@ -540,10 +542,10 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
       <h2 class="rv d1">מה אפשר<br>לעשות <span class="hl">ביחד?</span></h2>
     </div>
     <ul class="svc">
-      <li class="rv"><div class="svc-img"><img src="assets/services/s1.jpg" alt="אישה בחליפה כתומה ליד פחית מיץ תפוזים ענקית" width="378" height="236" loading="lazy"></div><span class="n">01</span><span class="t">פרסומות לקמפיינים ממומנים</span></li>
-      <li class="rv d1"><div class="svc-img"><img src="assets/services/s2.jpg" alt="סבתא עם משקפי שמש כחולים בבית קפה" width="336" height="192" loading="lazy"></div><span class="n">02</span><span class="t">תוכן אורגני לסושיאל</span></li>
-      <li class="rv d2"><div class="svc-img"><img src="assets/services/s3.jpg" alt="שני גברים עם שפמים ליד קרוואן" width="322" height="186" loading="lazy"></div><span class="n">03</span><span class="t">סדרות רשת</span></li>
-      <li class="rv d3"><div class="svc-img"><img src="assets/services/s4.jpg" alt="אישת עסקים מול טלפון אדום ענק בחדר ישיבות" width="390" height="236" loading="lazy"></div><span class="n">04</span><span class="t">סרטי תדמית לא שגרתיים</span></li>
+      <li class="rv"><div class="svc-img"><img src="assets/services/s1.jpeg" alt="אישה בחליפה כתומה ליד פחית מיץ תפוזים ענקית" width="378" height="236" loading="lazy"></div><span class="n">01</span><span class="t">פרסומות לקמפיינים ממומנים</span></li>
+      <li class="rv d1"><div class="svc-img"><img src="assets/services/s2.jpeg" alt="סבתא עם משקפי שמש כחולים בבית קפה" width="336" height="192" loading="lazy"></div><span class="n">02</span><span class="t">תוכן אורגני לסושיאל</span></li>
+      <li class="rv d2"><div class="svc-img"><img src="assets/services/s3.jpeg" alt="שני גברים עם שפמים ליד קרוואן" width="322" height="186" loading="lazy"></div><span class="n">03</span><span class="t">סדרות רשת</span></li>
+      <li class="rv d3"><div class="svc-img"><img src="assets/services/s4.jpeg" alt="אישת עסקים מול טלפון אדום ענק בחדר ישיבות" width="390" height="236" loading="lazy"></div><span class="n">04</span><span class="t">סרטי תדמית לא שגרתיים</span></li>
     </ul>
   </div>
 </section>
@@ -553,9 +555,9 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   <div class="wrap">
     <h2 class="rv d1">מה <span class="acc">לא</span> נעשה ביחד!</h2>
     <ul class="nope-list">
-      <li class="rv strike"><span>משקפי שמש מרחפים במדבר לצלילי מוזיקה דרמטית.</span><div class="nope-img glasses"><img src="assets/nope/glasses.jpg" alt="" width="460" height="150" loading="lazy"></div></li>
-      <li class="rv strike"><span>בקבוק בושם שמתפוצץ לתוך אוקיינוס.</span><div class="nope-img perfume"><img src="assets/nope/perfume.jpg" alt="" width="260" height="122" loading="lazy"></div></li>
-      <li class="rv strike"><span>מוצר שמסתובב סביב עצמו במשך 30 שניות.</span><div class="nope-img jar"><img src="assets/nope/jar.jpg" alt="" width="250" height="126" loading="lazy"></div></li>
+      <li class="rv strike"><span>משקפי שמש מרחפים במדבר לצלילי מוזיקה דרמטית.</span><div class="nope-vid"><video src="assets/nope/hf_20261217_153515_5398039e-b69a-4f5b-b12a-dfcff07fc5a7.mp4" width="854" height="480" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></li>
+      <li class="rv strike"><span>בקבוק בושם שמתפוצץ לתוך אוקיינוס.</span><div class="nope-vid"><video src="assets/nope/hf_20261217_151124_f22f992d-c081-4cbf-bc87-ee51640f1f04.mp4" width="854" height="480" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></li>
+      <li class="rv strike"><span>מוצר שמסתובב סביב עצמו במשך 30 שניות.</span><div class="nope-vid"><video src="assets/nope/hf_20261217_151551_20c5c5d6-6d70-4edf-84d4-df5c8823e136.mp4" width="854" height="480" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></li>
     </ul>
     <p class="because rv">לא כי אני לא יכולה לעשות את זה, אלא כי <span class="acc">מגיע לקהל הרבה יותר מזה.</span></p>
   </div>
@@ -579,7 +581,6 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   <div class="wrap">
     <h2 class="sr-only">בואו נעשה משהו שלא קרה מעולם.</h2>
     <div class="cx">
-      <div class="cx-tag">צרו קשר</div>
       <div class="cx-big rv" aria-hidden="true">בואו נעשה<br>משהו</div>
       <div class="cx-box rv d1">
       <!-- Leads are emailed to the.idea.girlll@gmail.com through EmailJS
@@ -598,7 +599,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
           </select>
           <label for="f-type">מה מעניין אתכם?</label>
         </div>
-        <div class="field full"><textarea id="f-msg" name="message" placeholder=" "></textarea><label for="f-msg">ספרו לי קצת על המותג (או על החתול)</label></div>
+        <div class="field full"><textarea id="f-msg" name="message" placeholder=" "></textarea><label for="f-msg">ספרו לי קצת על המותג</label></div>
         <button type="submit" class="btn">שלחו ובואו נתחיל
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
         </button>
@@ -717,6 +718,14 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
     io.unobserve(en.target);
   }), {threshold:.18, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // "what we won't do" videos: play only while on screen (and stay still for visitors who ask for less motion)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nopeIo = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
+    }), {threshold:.25});
+    document.querySelectorAll('.nope-vid video').forEach(v => nopeIo.observe(v));
+  }
 
 
   // lead form -> emailed via EmailJS (same account/template as theideagirl.studio/contact.html).
