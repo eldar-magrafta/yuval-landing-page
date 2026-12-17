@@ -269,51 +269,61 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .graph:hover,.graph.rv.in:hover{transform:rotate(0) translateY(-6px);box-shadow:0 50px 80px -45px rgba(0,0,0,.55)}
 .graph img{width:100%;height:auto}
 
-/* ---------- contact ---------- */
+/* ---------- contact: poster layout (reference: contactme.jpg) ----------
+   Huge black headline wrapped around an orange form box. The headline is drawn in 3 visual pieces
+   (aria-hidden) - screen readers get the whole sentence once from the hidden h2. */
 .contact{overflow:hidden}
-.contact-card{
-  position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.2rem,5vw,5rem);
-  padding:clamp(1.8rem,4.6vw,4.2rem);border-radius:22px;border:var(--stroke) solid var(--ink);background:var(--paper);
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cx{
+  display:grid;grid-template-columns:1fr minmax(300px,.85fr);
+  grid-template-areas:"tag tag" "big form" "low low";column-gap:clamp(1.5rem,3vw,3rem);align-items:start;
 }
-.contact h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
-.contact .intro{color:var(--ink-soft);margin-top:1.1rem;font-size:1.08rem;font-weight:500}
-.shoot{margin-top:2.2rem;padding:1.5rem 1.6rem;border-radius:16px;background:var(--grey);border:var(--stroke) solid var(--ink)}
-.shoot p{color:var(--ink-soft);font-size:1rem}
+.cx-tag{grid-area:tag;font-weight:500;font-size:clamp(1.1rem,1.6vw,1.5rem);color:var(--acc-ink);margin-bottom:.4rem}
+.cx-big,.cx-line{font-weight:900;font-size:clamp(3rem,7.6vw,7rem);line-height:.9;letter-spacing:-.035em;color:var(--ink)}
+.cx-big{grid-area:big;padding-top:.12em}
+.cx-low{grid-area:low;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-top:clamp(.4rem,1vw,.8rem)}
+.cx-line{white-space:nowrap}
+.cx-box{grid-area:form;background:var(--acc);color:var(--ink);padding:clamp(1.6rem,3vw,2.6rem)}
+.cx-box :focus-visible{outline-color:var(--ink)}   /* the orange focus ring would vanish on the orange box */
+.shoot{max-width:19rem;font-size:.95rem;line-height:1.5;color:var(--ink);padding-bottom:.35em}
+.shoot p{color:inherit}
 .shoot a{
-  display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;color:var(--ink);font-weight:700;font-size:.95rem;
-  background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1.5px no-repeat;transition:background-size .6s var(--ease),gap .5s var(--ease);
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem;color:var(--ink);font-weight:500;font-size:.95rem;
+  background:linear-gradient(currentColor,currentColor) 100% 100%/100% 1px no-repeat;transition:gap .5s var(--ease);
 }
 .shoot a:hover{gap:.85rem}
-form{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1.6rem;align-content:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.6rem;align-content:start}
 .field{position:relative}
 .field.full{grid-column:1/-1}
-/* underline-style fields with floating labels */
+/* underline-style fields with floating labels - black on the orange box */
 .field input,.field textarea,.field select{
-  width:100%;padding:1.55rem .2rem .55rem;border:0;border-bottom:var(--stroke) solid rgba(0,0,0,.35);border-radius:0;background:transparent;
-  color:var(--ink);font:inherit;font-size:1.05rem;font-weight:400;outline:none;transition:border-color .5s var(--ease);resize:none;
+  width:100%;padding:1.55rem .2rem .5rem;border:0;border-bottom:var(--stroke) solid var(--ink);border-radius:0;background:transparent;
+  color:var(--ink);font:inherit;font-size:1.05rem;font-weight:500;outline:none;transition:border-color .5s var(--ease);resize:none;
 }
-.field::after{ /* orange underline that grows on focus */
-  content:"";position:absolute;right:0;left:0;bottom:0;height:2px;background:var(--acc);
+.field::after{ /* thicker black underline that grows on focus */
+  content:"";position:absolute;right:0;left:0;bottom:0;height:3px;background:var(--ink);
   transform:scaleX(0);transform-origin:right;transition:transform .7s var(--ease);pointer-events:none;
 }
 .field:focus-within::after{transform:scaleX(1)}
 .field select{
   appearance:none;-webkit-appearance:none;cursor:pointer;padding-left:1.6rem;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236b6b6b' stroke-width='1.4'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") left .3rem center/12px no-repeat;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23111111' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") left .3rem center/12px no-repeat;
 }
-.field select option{background:var(--paper);color:var(--ink)}
-.field textarea{min-height:120px}
-.field label{position:absolute;right:.2rem;top:1.15rem;color:var(--muted);font-size:1rem;pointer-events:none;transition:all .5s var(--ease)}
+.field select option{background:#fff;color:var(--ink)}
+.field textarea{min-height:90px}
+.field label{position:absolute;right:.2rem;top:1.15rem;color:var(--ink);font-size:1rem;font-weight:500;pointer-events:none;transition:all .5s var(--ease)}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none}
 .field input:focus + label,.field input:not(:placeholder-shown) + label,
 .field textarea:focus + label,.field textarea:not(:placeholder-shown) + label,
-.field select + label{top:.2rem;font-size:.78rem;color:var(--ink);font-weight:700}
-.form-status{grid-column:1/-1;text-align:center;color:var(--acc-ink);font-size:.95rem;min-height:1.2em}
+.field select + label{top:.2rem;font-size:.8rem;color:var(--ink);font-weight:500}
+.form-status{grid-column:1/-1;text-align:center;color:var(--ink);font-weight:500;font-size:.95rem;min-height:1.2em}
 form .btn[disabled]{opacity:.6;cursor:wait}
-form .btn{grid-column:1/-1;justify-content:center;margin-top:.8rem;padding:1.2rem;font-size:1rem}
-.thanks{display:none;grid-column:1/-1;text-align:center;padding:3rem 1rem}
-.thanks h3{font-size:2.4rem;font-weight:900;letter-spacing:-.015em;margin-bottom:.8rem}
-.thanks p{color:var(--muted)}
+/* black pill send button, sitting at the far (left) end of the box */
+form .btn{grid-column:1/-1;justify-self:end;margin-top:.6rem;padding:1rem 2rem;font-size:1rem;background:var(--ink);box-shadow:0 10px 22px -14px rgba(0,0,0,.6)}
+form .btn:hover{box-shadow:0 16px 28px -14px rgba(0,0,0,.7)}
+.thanks{display:none;grid-column:1/-1;text-align:center;padding:2.5rem .5rem}
+.thanks h3{font-size:2.2rem;font-weight:900;letter-spacing:-.015em;margin-bottom:.8rem}
+.thanks p{color:var(--ink)}
 form.sent > :not(.thanks){display:none}
 form.sent .thanks{display:block;animation:fade 1s var(--ease)}
 
@@ -369,7 +379,13 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .pillar:nth-child(n+3){border-top:1.5px solid var(--ink)}
 }
 @media (max-width:900px){
-  .about .wrap,.contact-card,.proof-grid{grid-template-columns:1fr}
+  .about .wrap,.proof-grid{grid-template-columns:1fr}
+  /* contact: one column - tag, headline, form, photo-shoot note */
+  .cx{grid-template-columns:1fr;grid-template-areas:"tag" "big" "low" "form"}
+  .cx-low{display:contents}
+  .cx-line{grid-area:low;margin:.1em 0 1.4rem;white-space:normal}
+  .cx-box{margin-bottom:1.6rem}
+  .shoot{grid-row:5;max-width:none}
   .svc{grid-template-columns:repeat(2,1fr);row-gap:2rem}
   .svc li{--ry:0deg!important;--sc:1!important}
   .portrait{max-width:380px;margin:1rem auto 0;width:84%}
@@ -387,7 +403,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .pillar + .pillar{border-inline-start:0;border-top:1.5px solid var(--ink)}
   .pillars-deco{width:120px;opacity:.85}
   form{grid-template-columns:1fr}
-  .contact-card{border-radius:18px}
+  .cx-big,.cx-line{font-size:clamp(2.6rem,13vw,4.2rem)}
   .nope-img{width:30vw;margin-inline-end:0}
   .reel-track{--w:46vw}
   .reel-card[data-p="0"]{border-width:6px;border-radius:30px}
@@ -561,18 +577,11 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
 <!-- ================= CONTACT ================= -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="contact-card rv">
-      <div>
-        <div class="eyebrow">צרו קשר</div>
-        <h2>בואו נעשה משהו <span class="hl">שלא קרה מעולם.</span></h2>
-        <p class="intro">השאירו פרטים ואחזור אליכם עם קפה ביד ורעיון בראש.</p>
-        <div class="shoot">
-          <p>ואם אתם קצת אולד פאשן (ואין בזה שום דבר רע!!!), אני עושה גם ימי צילום. עם אנשים אמיתיים והכל.</p>
-          <a href="https://theideagirl.studio/services.html" target="_blank" rel="noopener">כל הפרטים כאן
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-          </a>
-        </div>
-      </div>
+    <h2 class="sr-only">בואו נעשה משהו שלא קרה מעולם.</h2>
+    <div class="cx">
+      <div class="cx-tag">צרו קשר</div>
+      <div class="cx-big rv" aria-hidden="true">בואו נעשה<br>משהו</div>
+      <div class="cx-box rv d1">
       <!-- Leads are emailed to the.idea.girlll@gmail.com through EmailJS
            (same account as the contact form on theideagirl.studio - keys are in the script at the bottom). -->
       <form id="leadForm" novalidate>
@@ -595,10 +604,18 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
         </button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <div class="thanks">
-          <h3>תודה! <span class="hl">קיבלתי.</span></h3>
+          <h3>תודה! קיבלתי.</h3>
           <p>אחזור אליכם בהקדם. בינתיים, תתחילו לחשוב איזה חיה הייתה מייצגת את המותג שלכם.</p>
         </div>
       </form>
+      </div>
+      <div class="cx-low">
+        <div class="cx-line rv" aria-hidden="true">שלא קרה מעולם.</div>
+        <div class="shoot rv d1">
+          <p>ואם אתם קצת אולד פאשן (ואין בזה שום דבר רע!!!), אני עושה גם ימי צילום. עם אנשים אמיתיים והכל.</p>
+          <a href="https://theideagirl.studio/services.html" target="_blank" rel="noopener">כל הפרטים כאן</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -715,7 +732,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
     let ok = true;
     form.querySelectorAll('[required]').forEach(f => {
       const bad = !f.value.trim();
-      f.style.borderColor = bad ? '#c9725f' : '';
+      f.style.borderColor = bad ? '#fff' : '';   // white underline marks a missing field on the orange box
       if (bad) ok = false;
     });
     if (!ok) { status.textContent = 'רק שם וטלפון ונוכל להתחיל :)'; return; }
