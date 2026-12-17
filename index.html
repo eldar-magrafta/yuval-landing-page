@@ -445,6 +445,18 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .hero-rule{transform:none}
 }
 </style>
+<!-- Meta Pixel (The Idea Girl - Landing Page) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1571882604774414');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1571882604774414&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -790,7 +802,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
     submitBtn.disabled = true; status.textContent = 'שולח...';
     if (!window.emailjs) { status.textContent = 'משהו השתבש - אפשר לכתוב לי בוואטסאפ או במייל למטה.'; submitBtn.disabled = false; return; }
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { name: v('name'), contact }, EMAILJS_PUBLIC_KEY)
-      .then(() => { form.reset(); status.textContent = ''; form.classList.add('sent'); })
+      .then(() => { if (window.fbq) fbq('track', 'Lead', { content_name: v('type') }); form.reset(); status.textContent = ''; form.classList.add('sent'); })
       .catch(() => { status.textContent = 'משהו השתבש - אפשר לכתוב לי בוואטסאפ או במייל למטה.'; })
       .finally(() => { submitBtn.disabled = false; });
   });
