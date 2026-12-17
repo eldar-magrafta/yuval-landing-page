@@ -387,12 +387,13 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .about-text h2{grid-area:1/1;align-self:end;font-size:min(10vw,max(2.6rem,5.4vw))}
   .about-text p.lead{grid-area:2/1;align-self:start;margin-top:.8rem}
   .about .portrait{grid-area:1/2/span 2;align-self:center;max-width:340px;width:100%;margin:0 0 1.2rem}
-  /* contact: one column - headline, form, photo-shoot note */
-  .cx{grid-template-columns:1fr;grid-template-areas:"big" "low" "form"}
+  /* contact: headline, then the form. The photo-shoot note sits to the left of the headline and ends on its last line.
+     --line = width kept for "שלא קרה מעולם." (measured in headline letters); the note gets what is left */
+  .cx{--line:7.35;grid-template-columns:calc(var(--fs)*var(--line)) minmax(0,1fr);grid-template-areas:"big big" "low ." "form form";column-gap:.8rem}
   .cx-low{display:contents}
-  .cx-line{grid-area:low;margin:.1em 0 1.4rem;white-space:normal}
-  .cx-box{margin-bottom:1.6rem}
-  .shoot{grid-row:4;max-width:none}
+  .cx-line{grid-area:low;margin:.1em 0 0;white-space:normal}
+  .cx-box{margin-top:1.4rem}
+  .shoot{grid-area:1/2/3/3;align-self:end;justify-self:end;max-width:15rem;padding-bottom:.3rem}
   .svc{grid-template-columns:repeat(2,1fr);row-gap:2rem}
   .svc li{--ry:0deg!important;--sc:1!important}
   .graph{max-width:300px}
@@ -423,13 +424,19 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .pillar + .pillar{border-inline-start:0;border-top:1.5px solid var(--ink)}
   .pillars-deco{--dw:120px;opacity:.85}
   form{grid-template-columns:1fr}
-  .cx{--fs:clamp(2.6rem,13vw,4.2rem)}
+  .cx{--fs:clamp(2.6rem,13vw,4.2rem);--line:4.05}   /* on phones "מעולם." drops to its own line */
+  .shoot{font-size:.8rem;line-height:1.4}
+  .shoot a{font-size:.8rem}
   .nope-vid{width:36vw;margin-inline-end:0}
   .reel-track{--w:46vw}
   .reel-card[data-p="0"]{border-width:6px;border-radius:30px}
   .reel-card[data-p="-1"]{--x:-.86;--s:.66}
   .reel-card[data-p="1"]{--x:.86;--s:.66}
   .reel-card[data-p="-2"],.reel-card[data-p="2"]{--o:0}
+}
+@media (max-width:359px){   /* very small phones: room for the note beside the headline */
+  .cx{--fs:10.4vw}
+  .shoot,.shoot a{font-size:.75rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
