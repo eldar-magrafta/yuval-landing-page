@@ -342,9 +342,6 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 
-/* floating mobile CTA */
-.float-cta{display:none}
-
 /* ---------- responsive ---------- */
 /* ---------- desktop carousel: curved "inside of a cylinder" strip (reference: style6) ----------
    All 7 videos are visible. The center card is the smallest and plays; cards grow and turn
@@ -382,7 +379,14 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .pillar:nth-child(n+3){border-top:1.5px solid var(--ink)}
 }
 @media (max-width:900px){
-  .about .wrap,.proof-grid{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:1fr}
+  /* about: name + role on the right, portrait beside them on the left, the rest of the text full width below */
+  .about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:0 clamp(1rem,4vw,2.5rem)}
+  .about-text{display:contents}
+  .about-text > *{grid-column:1/-1}
+  .about-text h2{grid-area:1/1;align-self:end;font-size:min(10vw,max(2.6rem,5.4vw))}
+  .about-text p.lead{grid-area:2/1;align-self:start;margin-top:.8rem}
+  .about .portrait{grid-area:1/2/span 2;align-self:center;max-width:340px;width:100%;margin:0 0 1.2rem}
   /* contact: one column - headline, form, photo-shoot note */
   .cx{grid-template-columns:1fr;grid-template-areas:"big" "low" "form"}
   .cx-low{display:contents}
@@ -391,13 +395,26 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .shoot{grid-row:4;max-width:none}
   .svc{grid-template-columns:repeat(2,1fr);row-gap:2rem}
   .svc li{--ry:0deg!important;--sc:1!important}
-  .portrait{max-width:380px;margin:1rem auto 0;width:84%}
   .graph{max-width:300px}
+  /* not-doing: the sentences wrap here, so each word gets its own piece of the strike. The pieces are drawn one after
+     the other (first word to last); --d (start) and --t (duration) are set per word in the script below */
+  .nope-list li > span::after{display:none}
+  .nope-list .w{position:relative;white-space:nowrap}
+  .nope-list .w::after{
+    content:"";position:absolute;right:-.15em;left:-.15em;top:45%;height:2px;background:var(--acc);
+    transform:scaleX(0);transform-origin:right;transition:transform var(--t) linear var(--d);
+  }
+  .nope-list li.in .w::after{transform:scaleX(1)}
 }
 @media (max-width:600px){
   body{font-size:16px}
   header{padding:1.1rem 0}
-  header .btn{display:none}
+  /* logo + button share the header on phones too, so both shrink a little and the arrow is dropped */
+  header .wrap{gap:.75rem}
+  header .logo{font-size:clamp(.82rem,4.1vw,1.2rem);letter-spacing:.16em}
+  header .btn{padding:.8rem clamp(.8rem,3.6vw,1.2rem);font-size:clamp(.72rem,3.3vw,.86rem);line-height:1.2;white-space:nowrap}
+  header .btn svg{display:none}
+  .contact{scroll-margin-top:2rem}   /* the button jumps here: keep the headline clear of the fixed header */
   .logo{letter-spacing:.26em;font-size:1.2rem}
   .hero{padding-top:7rem}
   .portrait::before{inset:12px 12px -12px -12px}
@@ -413,12 +430,6 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .reel-card[data-p="-1"]{--x:-.86;--s:.66}
   .reel-card[data-p="1"]{--x:.86;--s:.66}
   .reel-card[data-p="-2"],.reel-card[data-p="2"]{--o:0}
-  .float-cta{
-    display:flex;position:fixed;bottom:1rem;inset-inline:1rem;z-index:60;justify-content:center;
-    transform:translateY(150%);transition:transform .7s var(--ease);
-  }
-  .float-cta.show{transform:none}
-  .float-cta .btn{width:100%;justify-content:center;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -642,7 +653,6 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   </div>
 </footer>
 
-<div class="float-cta" id="floatCta"><a href="#contact" class="btn">בואו נעשה לכם פרסומת</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -692,12 +702,10 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
     } else advance(i);
   });
 
-  // header style on scroll + mobile floating CTA
-  const header = document.getElementById('top'), floatCta = document.getElementById('floatCta'), contact = document.getElementById('contact');
+  // header style on scroll
+  const header = document.getElementById('top');
   const onScroll = () => {
     header.classList.toggle('scrolled', scrollY > 40);
-    const nearContact = contact.getBoundingClientRect().top < innerHeight;
-    floatCta.classList.toggle('show', scrollY > innerHeight * .8 && !nearContact);
   };
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -717,6 +725,23 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
     en.target.querySelectorAll('[data-count]').forEach(countUp);
     io.unobserve(en.target);
   }), {threshold:.18, rootMargin:'0px 0px -40px 0px'});
+  // "what we won't do": split each sentence into words, so the strike runs word by word at a steady pace (small screens only)
+  const strikeWords = () => document.querySelectorAll('.nope-list li > span').forEach(line => {
+    if (line.querySelector('.w')) return;             // already split
+    let start = .6;                                   // seconds: wait for the row to fade in first
+    const words = line.textContent.trim().split(/\s+/);
+    line.textContent = '';
+    words.forEach((word, i) => {
+      const el = document.createElement('span'), time = word.length * .045;   // longer word = longer stroke
+      el.className = 'w'; el.textContent = word;
+      el.style.setProperty('--d', start.toFixed(2) + 's'); el.style.setProperty('--t', time.toFixed(2) + 's');
+      start += time;
+      line.append(i ? ' ' : '', el);
+    });
+  });
+  const small = matchMedia('(max-width:900px)');
+  if (small.matches) strikeWords();
+  small.addEventListener('change', e => { if (e.matches) strikeWords(); });   // e.g. a tablet being rotated
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   // "what we won't do" videos: play only while on screen (and stay still for visitors who ask for less motion)
